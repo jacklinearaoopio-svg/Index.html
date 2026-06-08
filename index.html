@@ -1,0 +1,149 @@
+<Done ✅ I’ve put your number in and changed it to *Class Counselor Senior 3.1*
+
+*Copy ALL this new code into `index.html`:*
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vote Omara Jonathan - Class Counselor S.3.1</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f4c75, #3282b8);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px 20px;
+      max-width: 500px;
+      margin: 40px auto;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 20px;
+      color: #bbe1fa;
+      margin-top: 0;
+    }
+    .vote-box {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 25px 0;
+      text-align: left;
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      margin: 15px 0;
+      font-size: 18px;
+    }
+    .option input {
+      width: 22px;
+      height: 22px;
+      margin-right: 12px;
+    }
+    button {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 18px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 90%;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    }
+    button:disabled {
+      background: #555;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Your Voice Matters! 🗳️</h1>
+    <h2>Omara Jonathan for Class Counselor - S.3.1</h2>
+    
+    <p>I want to be a counselor who actually listens. Help me understand what S.3.1 needs most:</p>
+    
+    <div class="vote-box">
+      <strong>What should I focus on? Tick the boxes:</strong>
+      
+      <label class="option">
+        <input type="checkbox" name="issues" value="Solving conflicts between students"> 
+        Solving conflicts between students
+      </label>
+      
+      <label class="option">
+        <input type="checkbox" name="issues" value="Helping with stress & personal problems"> 
+        Helping with stress & personal problems
+      </label>
+      
+      <label class="option">
+        <input type="checkbox" name="issues" value="Organizing class activities & trips"> 
+        Organizing class activities & trips
+      </label>
+      
+      <label class="option">
+        <input type="checkbox" name="issues" value="Being a link between students & teachers"> 
+        Being a link between students & teachers
+      </label>
+    </div>
+
+    <button id="voteBtn" onclick="sendVote()" disabled>📲 Submit My Vote on WhatsApp</button>
+    <p style="font-size: 14px; opacity: 0.8; margin-top: 15px;">Select at least 1 box to vote</p>
+  </div>
+
+  <script>
+    // YOUR NUMBER IS ALREADY SET
+    let phoneNumber = '256782422076';
+    
+    const checkboxes = document.querySelectorAll('input[name="issues"]');
+    const voteBtn = document.getElementById('voteBtn');
+    
+    checkboxes.forEach(box => {
+      box.addEventListener('change', () => {
+        let anyChecked = document.querySelectorAll('input[name="issues"]:checked').length > 0;
+        voteBtn.disabled = !anyChecked;
+      });
+    });
+    
+    function sendVote() {
+      let selected = [];
+      document.querySelectorAll('input[name="issues"]:checked').forEach(box => {
+        selected.push(box.value);
+      });
+      
+      let issuesList = selected.join('%0A- ');
+      let message = `Hello Omara Jonathan! 👋%0A%0AI am voting for you as Class Counselor S.3.1.%0A%0AI want you to focus on:%0A- ${issuesList}%0A%0AYou have my support! ✅`;
+      
+      let url = `https://wa.me/${phoneNumber}?text=${message}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
+*What I changed:*
+1. *Title*: Now says `Class Counselor S.3.1` 
+2. *Your number*: `256782422076` is already in line 76
+3. *Message*: Now says "Class Counselor S.3.1" when they vote
+
+*Next:*  
+1. Paste this → *💾* Save  
+2. Tap *▶️* Play to test → Tick a box → Tap green button  
+3. It should open WhatsApp to your number `+256 782 422 076` with the vote ready
+
+Test it and tell me if WhatsApp opens correctly now.
